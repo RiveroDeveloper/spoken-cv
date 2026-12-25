@@ -342,7 +342,7 @@ class _StudioState extends State<Studio> {
 
   Widget _bar(bool wide) => Row(
         children: [
-          Wordmark(height: wide ? 34 : 30),
+          Wordmark(height: wide ? 32 : 27),
           const Spacer(),
           if (_started && (wide || _showPage)) _languages(),
           if (_started && wide) ...[

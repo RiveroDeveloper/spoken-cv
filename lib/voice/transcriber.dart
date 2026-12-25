@@ -81,7 +81,7 @@ class Transcriber {
               headers: {
                 'Authorization': 'Bearer ${Config.openRouter}',
                 'Content-Type': 'application/json',
-                'X-Title': 'Vivavoz',
+                'X-Title': 'SpokenCV',
               },
               body: jsonEncode({
                 'model': 'openrouter/free',

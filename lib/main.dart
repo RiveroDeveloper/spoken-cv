@@ -18,18 +18,18 @@ Future<void> main() async {
   final store = CvStore();
   await Account.instance.init();
   await store.load();
-  runApp(VivavozApp(store: store));
+  runApp(SpokenCvApp(store: store));
 }
 
-class VivavozApp extends StatefulWidget {
-  const VivavozApp({super.key, required this.store});
+class SpokenCvApp extends StatefulWidget {
+  const SpokenCvApp({super.key, required this.store});
   final CvStore store;
 
   @override
-  State<VivavozApp> createState() => _VivavozAppState();
+  State<SpokenCvApp> createState() => _SpokenCvAppState();
 }
 
-class _VivavozAppState extends State<VivavozApp> {
+class _SpokenCvAppState extends State<SpokenCvApp> {
   String? _user = Account.instance.user?.id;
 
   @override
@@ -52,7 +52,7 @@ class _VivavozAppState extends State<VivavozApp> {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Vivavoz',
+        title: 'SpokenCV',
         debugShowCheckedModeBanner: false,
         theme: studioTheme(),
         home: Config.accounts && (_user == null || Account.instance.recovering)
