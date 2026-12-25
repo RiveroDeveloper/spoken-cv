@@ -182,11 +182,11 @@ class _WordmarkPainter extends CustomPainter {
       w + h * .2,
       h - name.computeDistanceToActualBaseline(TextBaseline.alphabetic),
     );
-    final printed = Path()..addRect(Rect.fromLTRB(at.dx - 4, -h, at.dx + name.width + 4, h * .7));
-    var y = h * .745;
-    for (final line in const [.075, .055, .035]) {
+    final printed = Path()..addRect(Rect.fromLTRB(at.dx - 4, -h, at.dx + name.width + 4, h * .67));
+    var y = h * .735;
+    for (final line in const [.1, .06]) {
       printed.addRect(Rect.fromLTWH(at.dx - 4, y, name.width + 8, h * line));
-      y += h * (line + .05);
+      y += h * (line + .07);
     }
     canvas.save();
     canvas.clipPath(printed);

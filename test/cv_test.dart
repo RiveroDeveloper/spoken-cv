@@ -38,6 +38,8 @@ void main() {
     expect(readFields('<think>{x}</think>```json\n{"nombres":"Ana","telefono":300,}\n```', about),
         {'nombres': 'Ana', 'telefono': '300'});
     expect(readFields('{"nombres":null,"correo":"N/A","otra":"x"}', about), isEmpty);
+    expect(readFields('{"profesion":"web developer","correo":"ana@mail.com"}', about),
+        {'profesion': 'Web developer', 'correo': 'ana@mail.com'});
     expect(readFields('sorry', about), isNull);
     expect(readFields('{"habilidades":["Dart","SQL"]}', cvSections[4]), {'habilidades': 'Dart, SQL'});
   });

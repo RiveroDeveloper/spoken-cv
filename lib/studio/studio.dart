@@ -272,7 +272,7 @@ class _StudioState extends State<Studio> {
                       constraints: const BoxConstraints(maxWidth: 720),
                       child: SizedBox(
                         width: double.infinity,
-                        child: _started ? _sheet() : _example(),
+                        child: _started ? _sheet() : const ExampleSheet(),
                       ),
                     ),
                   ),
@@ -297,7 +297,7 @@ class _StudioState extends State<Studio> {
             const SizedBox(height: 36),
             _opening(box.maxWidth < 480 ? 50 : 64),
             const SizedBox(height: 36),
-            _example(),
+            const ExampleSheet(),
           ],
         ),
       );
@@ -342,7 +342,7 @@ class _StudioState extends State<Studio> {
 
   Widget _bar(bool wide) => Row(
         children: [
-          const Wordmark(),
+          Wordmark(height: wide ? 40 : 34),
           const Spacer(),
           if (_started && (wide || _showPage)) _languages(),
           if (_started && wide) ...[
@@ -420,21 +420,8 @@ class _StudioState extends State<Studio> {
                 label: const Text('Start talking'),
               ),
               OutlinedButton(onPressed: () => _go(0), child: const Text('Type instead')),
+              TextButton(onPressed: _openExample, child: const Text('Open the example')),
             ],
-          ),
-        ],
-      );
-
-  Widget _example() => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const ExampleSheet(),
-          Align(
-            alignment: Alignment.centerRight,
-            child: Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: TextButton(onPressed: _openExample, child: const Text('Open this example')),
-            ),
           ),
         ],
       );

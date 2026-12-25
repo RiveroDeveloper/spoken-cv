@@ -156,7 +156,9 @@ CvValues? readFields(String content, CvSection section) {
     for (final field in section.all) {
       final text = _flat(raw[field.key]).trim();
       const nothing = {'', 'null', 'n/a', 'none', 'not mentioned', 'not provided'};
-      if (!nothing.contains(text.toLowerCase())) out[field.key] = text;
+      if (nothing.contains(text.toLowerCase())) continue;
+      const typed = {'correo', 'linkedin', 'github', 'portafolio'};
+      out[field.key] = typed.contains(field.key) ? text : text[0].toUpperCase() + text.substring(1);
     }
     return out;
   } catch (_) {

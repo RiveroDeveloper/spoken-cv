@@ -254,7 +254,7 @@ List<CvPart> cvParts(CvValues v, String lang) {
   return parts;
 }
 
-/// A made-up person, always shown with the word "Example" next to it.
+/// A made-up person for the opening page and "Open the example".
 const cvExample = <String, String>{
   'nombres': 'Elena',
   'apellidos': 'Marín Soto',
