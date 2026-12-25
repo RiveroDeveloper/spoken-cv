@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scanner_personal/cv/cv_model.dart';
 import 'package:scanner_personal/cv/cv_pdf.dart';
 import 'package:scanner_personal/studio/cv_sheet.dart';
+import 'package:scanner_personal/ui/theme.dart';
 import 'package:scanner_personal/voice/ink.dart';
 import 'package:scanner_personal/voice/transcriber.dart';
 
@@ -53,6 +54,27 @@ void main() {
     }, 'es');
     expect(pages(long), greaterThan(2));
     await buildCvPdf({'nombres': 'Иван Ωmega'}, 'en');
+  });
+
+  test('reads the basics when no model answers', () {
+    expect(readAbout('Hola, me llamo Laura Sofía Gómez Pérez. Mi correo es laura@ejemplo.com y mi teléfono 300 123 4567.'), {
+      'nombres': 'Laura Sofía',
+      'apellidos': 'Gómez Pérez',
+      'correo': 'laura@ejemplo.com',
+      'telefono': '300 123 4567',
+    });
+    expect(readAbout('I like boats'), isEmpty);
+  });
+
+  testWidgets('the page prints dark text while it is being edited', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      theme: studioTheme(),
+      home: Scaffold(
+        body: SingleChildScrollView(child: CvSheet(values: cvExample, lang: 'en', onTap: (_) {})),
+      ),
+    ));
+    final text = tester.element(find.textContaining('Spanish, native'));
+    expect(DefaultTextStyle.of(text).style.color, Tone.print);
   });
 
   test('links and file names', () {

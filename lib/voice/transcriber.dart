@@ -70,9 +70,10 @@ class Transcriber {
   }
 
   /// Sorts the words into the fields of [section]. Null when it could not.
+  /// The free models vary from call to call, so an empty reply is asked again.
   Future<CvValues?> sort(String text, CvSection section) async {
     if (Config.openRouter.isEmpty) return null;
-    for (var attempt = 0; attempt < 2; attempt++) {
+    for (var attempt = 0; attempt < 3; attempt++) {
       try {
         final reply = await _http
             .post(
@@ -86,13 +87,14 @@ class Transcriber {
                 'model': 'openrouter/free',
                 'max_tokens': 3000,
                 'temperature': 0.1,
+                'reasoning': {'effort': 'low'},
                 'messages': [
                   {'role': 'system', 'content': instructions(section)},
                   {'role': 'user', 'content': text},
                 ],
               }),
             )
-            .timeout(const Duration(seconds: 40));
+            .timeout(const Duration(seconds: 30));
         if (reply.statusCode == 200) {
           final data = jsonDecode(utf8.decode(reply.bodyBytes)) as Map<String, dynamic>;
           final content = ((data['choices'] as List?)?.firstOrNull as Map?)?['message']?['content'];
@@ -107,6 +109,22 @@ class Transcriber {
     }
     return null;
   }
+}
+
+/// What can be read without help when no model answers: name, email and phone.
+CvValues readAbout(String text) {
+  final name = RegExp(
+    r"(?:my name is|i am called|me llamo|mi nombre(?: completo)? es)\s+([^.,;]{2,60})",
+    caseSensitive: false,
+  ).firstMatch(text)?[1]?.trim().split(RegExp(r'\s+'));
+  final email = RegExp(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+').firstMatch(text)?[0];
+  final phone = RegExp(r'\+?\d[\d\s().-]{5,}\d').firstMatch(text)?[0];
+  return {
+    if (name != null) 'nombres': name.length > 3 ? name.take(2).join(' ') : name.first,
+    if (name != null && name.length > 1) 'apellidos': name.skip(name.length > 3 ? 2 : 1).join(' '),
+    if (email != null) 'correo': email,
+    if (phone != null) 'telefono': phone,
+  };
 }
 
 String instructions(CvSection section) => '''

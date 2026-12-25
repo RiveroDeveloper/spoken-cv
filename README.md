@@ -11,7 +11,7 @@ Talk about your work and get a finished CV. Each part you say is drawn on the pa
 3. **Fix it.** Every field is editable, and each recording can be undone.
 4. **Download it.** The PDF holds real, selectable text, so applicant tracking software can read it. Long CVs flow onto more pages.
 
-The draft is saved in your browser. Recordings are sent to ElevenLabs to be transcribed and are not stored by this app.
+The draft is saved in your browser. Recordings go to ElevenLabs and the transcript goes to a model on OpenRouter. This app does not store either.
 
 ## Run it
 

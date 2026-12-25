@@ -119,8 +119,11 @@ class _StudioState extends State<Studio> {
       final found = await _transcriber.sort(heard.text, section);
       if (!mounted) return;
       final before = _store.values;
+      final basics = found == null && section.fallback == null ? readAbout(heard.text) : const <String, String>{};
       if (found != null) {
         _store.merge(found);
+      } else if (basics.isNotEmpty) {
+        _store.merge(basics);
       } else if (section.fallback case final key?) {
         final old = (before[key] ?? '').trim();
         _store.merge({key: old.isEmpty ? heard.text : '$old\n\n${heard.text}'});
@@ -130,11 +133,13 @@ class _StudioState extends State<Studio> {
         id,
         problem: found != null
             ? null
-            : section.fallback == null
-                ? 'We heard you, but could not place it. Open what we heard and copy it into the fields.'
-                : 'We wrote your exact words, but could not tidy them up. Edit them below.',
+            : basics.isNotEmpty
+                ? 'We placed only what we were sure of. Check what we heard for the rest.'
+                : section.fallback == null
+                    ? 'We heard you, but could not place it. Open what we heard and copy it into the fields.'
+                    : 'We wrote your exact words, but could not tidy them up. Edit them below.',
       );
-      if (found != null || section.fallback != null) {
+      if (found != null || section.fallback != null || basics.isNotEmpty) {
         _say('${section.title} written', undo: () => _store.replace(before));
       }
     } on VoiceProblem catch (e) {
@@ -265,7 +270,10 @@ class _StudioState extends State<Studio> {
                   child: Center(
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 720),
-                      child: _started ? _sheet() : _example(),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: _started ? _sheet() : _example(),
+                      ),
                     ),
                   ),
                 ),

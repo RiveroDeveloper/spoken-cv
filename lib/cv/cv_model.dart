@@ -268,7 +268,7 @@ const cvExample = <String, String>{
   'experiencia_laboral':
       'Senior product designer, Lumbre Studio (2022 to today)\n'
       '- Redesigned the booking flow and cut the steps from nine to four\n'
-      '- Lead a team of three designers\n\n'
+      '- Led a team of three designers\n\n'
       'Interface designer, Casa Norte (2019 to 2022)\n'
       '- Built the first shared component library',
   'educacion': 'Industrial design, Universidad del Valle (2014 to 2019)',

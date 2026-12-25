@@ -81,6 +81,11 @@ ThemeData studioTheme() {
       errorBorder: border(scheme.error),
       focusedErrorBorder: border(scheme.error, 2),
     ),
+    tooltipTheme: TooltipThemeData(
+      decoration: BoxDecoration(color: Tone.text, borderRadius: BorderRadius.circular(6)),
+      textStyle: const TextStyle(fontFamily: 'Familjen', fontSize: 14, color: Tone.print),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+    ),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: Tone.text,
       contentTextStyle: label.copyWith(color: Tone.print, fontWeight: FontWeight.w500),
@@ -126,7 +131,7 @@ class Wordmark extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
         label: 'CV Scanner',
         header: true,
-        child: CustomPaint(size: Size(height * 4.3, height), painter: const _WordmarkPainter()),
+        child: CustomPaint(size: Size(height * 5, height), painter: const _WordmarkPainter()),
       );
 }
 
@@ -171,22 +176,21 @@ class _WordmarkPainter extends CustomPainter {
     final cv = word('CV', Tone.voice, h * .66, -h * .02);
     cv.paint(canvas, Offset((w - cv.width) / 2 - h * .02, h * .30));
 
-    // Upper half solid, lower half cut into scan lines.
-    final name = word('Scanner', Tone.text, h * .86, -h * .025);
-    final at = Offset(w + h * .22, h * .06);
-    final cut = at.dy + h * .53;
-    canvas.save();
-    canvas.clipRect(Rect.fromLTRB(at.dx - 2, 0, size.width + h, cut));
-    name.paint(canvas, at);
-    canvas.restore();
-    final slits = Path();
-    final gap = h * .085;
-    for (var y = cut + gap * .45; y < h; y += gap) {
-      slits.addRect(Rect.fromLTWH(at.dx - 2, y, name.width + 6, gap * .55));
+    // Solid on top. Towards the foot it breaks into scan lines, each one thinner.
+    final name = word('Scanner', Tone.text, h * 1.08, -h * .03);
+    final at = Offset(
+      w + h * .2,
+      h - name.computeDistanceToActualBaseline(TextBaseline.alphabetic),
+    );
+    final printed = Path()..addRect(Rect.fromLTRB(at.dx - 4, -h, at.dx + name.width + 4, h * .7));
+    var y = h * .745;
+    for (final line in const [.075, .055, .035]) {
+      printed.addRect(Rect.fromLTWH(at.dx - 4, y, name.width + 8, h * line));
+      y += h * (line + .05);
     }
     canvas.save();
-    canvas.clipPath(slits);
-    word('Scanner', Tone.rose, h * .86, -h * .025).paint(canvas, at);
+    canvas.clipPath(printed);
+    name.paint(canvas, at);
     canvas.restore();
   }
 

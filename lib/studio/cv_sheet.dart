@@ -48,6 +48,12 @@ class CvSheet extends StatelessWidget {
   static const width = 595.0;
   static const _side = 42.0;
   static const _rail = 112.0;
+  static const _body = TextStyle(
+    fontFamily: 'Familjen',
+    color: Tone.print,
+    fontSize: 11.5,
+    height: 1.45,
+  );
 
   @override
   Widget build(BuildContext context) => FittedBox(
@@ -66,12 +72,7 @@ class CvSheet extends StatelessWidget {
             ],
           ),
           child: DefaultTextStyle(
-            style: const TextStyle(
-              fontFamily: 'Familjen',
-              color: Tone.print,
-              fontSize: 11.5,
-              height: 1.45,
-            ),
+            style: _body,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -106,6 +107,7 @@ class CvSheet extends StatelessWidget {
       label: 'Edit $title on the page',
       child: Material(
         type: MaterialType.transparency,
+        textStyle: _body, // or Material brings the light text of the desk
         child: InkWell(
           onTap: () => onTap!(id),
           hoverColor: const Color(0x0A9B3A5F),

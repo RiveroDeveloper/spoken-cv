@@ -67,6 +67,14 @@ class SectionPanel extends StatelessWidget {
         Text(section.ask, style: const TextStyle(fontSize: 17, height: 1.4, color: Tone.soft)),
         const SizedBox(height: 20),
         _voice(),
+        if (index == 0 && !canPlay)
+          const Padding(
+            padding: EdgeInsets.only(top: 10),
+            child: Text(
+              'ElevenLabs writes down your recording and an AI model sorts the words.',
+              style: TextStyle(fontSize: 14, color: Tone.soft),
+            ),
+          ),
         if (problem != null) _Problem(problem!, onRetry: canRetry ? onRetry : null),
         if (heard != null) _Heard(heard!),
         const SizedBox(height: 24),
@@ -149,9 +157,7 @@ class SectionPanel extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Tooltip(
-            message: listening ? 'Finish' : 'Record',
-            child: SizedBox.square(
+          SizedBox.square(
               dimension: 72,
               child: FilledButton(
                 key: const ValueKey('record'),
@@ -172,7 +178,6 @@ class SectionPanel extends StatelessWidget {
                         semanticLabel: listening ? 'Finish recording' : 'Record ${section.title}',
                       ),
               ),
-            ),
           ),
           const SizedBox(width: 16),
           Expanded(
