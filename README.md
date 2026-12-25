@@ -2,7 +2,7 @@
 
 Talk about your work and get a finished CV. Each part you say is drawn on the page as ink, turned into words and placed where it belongs. You can edit everything and download a PDF.
 
-**Live:** https://scanner-6c414.web.app (no account needed)
+**Live:** https://spokencv.web.app (no account needed)
 
 ## How it works
 

@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "scanner-6c414",
+    "site": "spokencv",
     "public": "build/web",
     "ignore": [
       "firebase.json",
@@ -15,7 +15,7 @@
     ],
     "headers": [
       {
-        "source": "**/*.@(js|html|json)",
+        "source": "**",
         "headers": [
           {
             "key": "Cache-Control",
