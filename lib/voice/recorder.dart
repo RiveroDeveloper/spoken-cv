@@ -46,7 +46,7 @@ class VoiceRecorder {
     try {
       _chunks.clear();
       final type = const ['audio/webm', 'audio/mp4', 'audio/ogg']
-          .where(web.MediaRecorder.isTypeSupported)
+          .where((t) => web.MediaRecorder.isTypeSupported(t))
           .firstOrNull;
       final media = type == null
           ? web.MediaRecorder(_stream!)
