@@ -1,31 +1,32 @@
 import 'package:flutter/material.dart';
 
-/// A dark plum desk under a lamp, white paper, and one ink for the voice.
+/// A pale desk by a window, white paper, and one pen: ballpoint blue is kept
+/// for the voice and for what you can press.
 abstract final class Tone {
-  static const desk = Color(0xFF21141F);
-  static const lamp = Color(0xFF4A2B42);
-  static const text = Color(0xFFF6EEF3);
-  static const soft = Color(0xFFC9B6C3);
-  static const rose = Color(0xFFF0BFCD);
-  static const glass = Color(0x14FFFFFF);
-  static const edge = Color(0x29FFFFFF);
+  static const desk = Color(0xFFC3D0DA);
+  static const window = Color(0xFFEAF0F4);
+  static const text = Color(0xFF14202B);
+  static const soft = Color(0xFF435463);
+  static const pen = Color(0xFF1D3F9E);
+  static const glass = Color(0x8CFFFFFF);
+  static const edge = Color(0x3814202B);
 
   static const paper = Color(0xFFFFFFFF);
-  static const print = Color(0xFF231A22);
-  static const printSoft = Color(0xFF6A5D67);
-  static const voice = Color(0xFF9B3A5F);
-  static const blank = Color(0xFFEDE8EC);
+  static const print = Color(0xFF14202B);
+  static const printSoft = Color(0xFF566573);
+  static const blank = Color(0xFFE6EBEF);
+  static const faint = Color(0xFF9AA7B2);
 }
 
 ThemeData studioTheme() {
-  const scheme = ColorScheme.dark(
-    primary: Tone.rose,
-    onPrimary: Tone.desk,
-    secondary: Tone.rose,
-    onSecondary: Tone.desk,
-    surface: Color(0xFF33212F),
+  const scheme = ColorScheme.light(
+    primary: Tone.pen,
+    onPrimary: Colors.white,
+    secondary: Tone.pen,
+    onSecondary: Colors.white,
+    surface: Color(0xFFF4F7F9),
     onSurface: Tone.text,
-    error: Color(0xFFFFB4AB),
+    error: Color(0xFFA3262B),
   );
   const label = TextStyle(fontFamily: 'Familjen', fontSize: 16, fontWeight: FontWeight.w600);
   final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(10));
@@ -38,9 +39,9 @@ ThemeData studioTheme() {
     fontFamily: 'Familjen',
     scaffoldBackgroundColor: Tone.desk,
     textSelectionTheme: const TextSelectionThemeData(
-      cursorColor: Tone.rose,
-      selectionColor: Color(0x66F0BFCD),
-      selectionHandleColor: Tone.rose,
+      cursorColor: Tone.pen,
+      selectionColor: Color(0x401D3F9E),
+      selectionHandleColor: Tone.pen,
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
@@ -72,36 +73,36 @@ ThemeData studioTheme() {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: Tone.glass,
-      hintStyle: const TextStyle(color: Color(0xFFA9949F)),
+      hintStyle: const TextStyle(color: Color(0xFF61707D)),
       hintMaxLines: 5,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
       border: border(Tone.edge),
       enabledBorder: border(Tone.edge),
-      focusedBorder: border(Tone.rose, 2),
+      focusedBorder: border(Tone.pen, 2),
       errorBorder: border(scheme.error),
       focusedErrorBorder: border(scheme.error, 2),
     ),
     tooltipTheme: TooltipThemeData(
       decoration: BoxDecoration(color: Tone.text, borderRadius: BorderRadius.circular(6)),
-      textStyle: const TextStyle(fontFamily: 'Familjen', fontSize: 14, color: Tone.print),
+      textStyle: const TextStyle(fontFamily: 'Familjen', fontSize: 14, color: Colors.white),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
     ),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: Tone.text,
-      contentTextStyle: label.copyWith(color: Tone.print, fontWeight: FontWeight.w500),
-      actionTextColor: Tone.voice,
+      contentTextStyle: label.copyWith(color: Colors.white, fontWeight: FontWeight.w500),
+      actionTextColor: const Color(0xFFB4C8FF),
       behavior: SnackBarBehavior.floating,
       width: 420,
       shape: shape,
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: const Color(0xFF33212F),
+      backgroundColor: const Color(0xFFF4F7F9),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
   );
 }
 
-/// The desk and the lamp over it.
+/// The desk and the light that falls on it.
 class Desk extends StatelessWidget {
   const Desk({super.key, required this.child, this.lamp = const Alignment(.55, -.35)});
   final Widget child;
@@ -113,7 +114,7 @@ class Desk extends StatelessWidget {
           gradient: RadialGradient(
             center: lamp,
             radius: 1.15,
-            colors: const [Tone.lamp, Color(0xFF321E2E), Tone.desk],
+            colors: const [Tone.window, Color(0xFFD9E3EA), Tone.desk],
             stops: const [0, .45, 1],
           ),
         ),
@@ -121,77 +122,51 @@ class Desk extends StatelessWidget {
       );
 }
 
-/// The name: "CV" on a sheet with a folded corner, "Scanner" half written and
-/// half still sound.
+/// The name, "Vivavoz": said out loud. Its V is five beats of sound.
 class Wordmark extends StatelessWidget {
-  const Wordmark({super.key, this.height = 34});
+  const Wordmark({super.key, this.height = 32});
   final double height;
 
   @override
   Widget build(BuildContext context) => Semantics(
-        label: 'CV Scanner',
+        label: 'Vivavoz',
         header: true,
-        child: CustomPaint(size: Size(height * 5, height), painter: const _WordmarkPainter()),
+        child: CustomPaint(size: Size(height * 4.62, height), painter: const _WordmarkPainter()),
       );
 }
 
 class _WordmarkPainter extends CustomPainter {
   const _WordmarkPainter();
 
+  // Top and foot of each beat, in the 32 units of the capital's height.
+  static const _beats = [(0.0, 13.0), (9.0, 24.0), (19.0, 32.0), (9.0, 24.0), (0.0, 13.0)];
+
   @override
   void paint(Canvas canvas, Size size) {
-    final h = size.height;
-    final w = h * 1.12;
-    final fold = h * .3;
-    final sheet = Path()
-      ..moveTo(0, 0)
-      ..lineTo(w - fold, 0)
-      ..lineTo(w, fold)
-      ..lineTo(w, h)
-      ..lineTo(0, h)
-      ..close();
-    canvas.drawPath(sheet, Paint()..color = Tone.paper);
-    canvas.drawPath(
-      Path()
-        ..moveTo(w - fold, 0)
-        ..lineTo(w - fold, fold)
-        ..lineTo(w, fold)
-        ..close(),
-      Paint()..color = Tone.rose,
-    );
-    TextPainter word(String text, Color color, double fontSize, double spacing) => TextPainter(
-          text: TextSpan(
-            text: text,
-            style: TextStyle(
-              fontFamily: 'Familjen',
-              fontWeight: FontWeight.w700,
-              fontSize: fontSize,
-              letterSpacing: spacing,
-              color: color,
-              height: 1,
-            ),
-          ),
-          textDirection: TextDirection.ltr,
-        )..layout();
-    final cv = word('CV', Tone.voice, h * .66, -h * .02);
-    cv.paint(canvas, Offset((w - cv.width) / 2 - h * .02, h * .30));
-
-    // Solid on top. Towards the foot it breaks into scan lines, each one thinner.
-    final name = word('Scanner', Tone.text, h * 1.08, -h * .03);
-    final at = Offset(
-      w + h * .2,
-      h - name.computeDistanceToActualBaseline(TextBaseline.alphabetic),
-    );
-    final printed = Path()..addRect(Rect.fromLTRB(at.dx - 4, -h, at.dx + name.width + 4, h * .67));
-    var y = h * .735;
-    for (final line in const [.1, .06]) {
-      printed.addRect(Rect.fromLTWH(at.dx - 4, y, name.width + 8, h * line));
-      y += h * (line + .07);
+    canvas.scale(size.height / 32);
+    final pen = Paint()
+      ..color = Tone.pen
+      ..strokeWidth = 4.4
+      ..strokeCap = StrokeCap.round;
+    for (final (i, (top, foot)) in _beats.indexed) {
+      final x = 2.2 + i * 6.2;
+      canvas.drawLine(Offset(x, top + 2.2), Offset(x, foot - 2.2), pen);
     }
-    canvas.save();
-    canvas.clipPath(printed);
-    name.paint(canvas, at);
-    canvas.restore();
+    final rest = TextPainter(
+      text: const TextSpan(
+        text: 'ivavoz',
+        style: TextStyle(
+          fontFamily: 'Familjen',
+          fontWeight: FontWeight.w700,
+          fontSize: 44,
+          letterSpacing: -1.2,
+          color: Tone.text,
+          height: 1,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    rest.paint(canvas, Offset(30.5, 32 - rest.computeDistanceToActualBaseline(TextBaseline.alphabetic)));
   }
 
   @override

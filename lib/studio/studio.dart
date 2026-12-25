@@ -320,7 +320,7 @@ class _StudioState extends State<Studio> {
         Container(
           padding: EdgeInsets.fromLTRB(side, 10, side, 10),
           decoration: const BoxDecoration(
-            color: Color(0xFF2A1A27),
+            color: Color(0xFFE4EBF0),
             border: Border(top: BorderSide(color: Tone.edge)),
           ),
           child: Row(
@@ -342,7 +342,7 @@ class _StudioState extends State<Studio> {
 
   Widget _bar(bool wide) => Row(
         children: [
-          Wordmark(height: wide ? 40 : 34),
+          Wordmark(height: wide ? 34 : 30),
           const Spacer(),
           if (_started && (wide || _showPage)) _languages(),
           if (_started && wide) ...[
@@ -380,7 +380,7 @@ class _StudioState extends State<Studio> {
                       fontSize: 16,
                       fontWeight: _store.lang == code ? FontWeight.w700 : FontWeight.w400,
                       decoration: _store.lang == code ? TextDecoration.underline : null,
-                      decorationColor: Tone.rose,
+                      decorationColor: Tone.pen,
                       decorationThickness: 2,
                     ),
                   ),

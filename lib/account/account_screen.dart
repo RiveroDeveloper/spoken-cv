@@ -137,7 +137,7 @@ class _AccountScreenState extends State<AccountScreen> {
                                     style: TextStyle(
                                       fontSize: 15.5,
                                       height: 1.35,
-                                      color: _error == null ? Tone.rose : Theme.of(context).colorScheme.error,
+                                      color: _error == null ? Tone.pen : Theme.of(context).colorScheme.error,
                                     ),
                                   ),
                                 ),

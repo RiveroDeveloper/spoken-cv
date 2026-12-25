@@ -12,9 +12,9 @@ Future<Uint8List> buildCvPdf(CvValues values, String lang) async {
   final bold = await font('FamiljenGrotesk-700');
   final spare = await font('NotoSans-Regular');
 
-  const print = PdfColor.fromInt(0xFF231A22);
-  const soft = PdfColor.fromInt(0xFF6A5D67);
-  const voice = PdfColor.fromInt(0xFF9B3A5F);
+  const print = PdfColor.fromInt(0xFF14202B);
+  const soft = PdfColor.fromInt(0xFF566573);
+  const voice = PdfColor.fromInt(0xFF1D3F9E);
   const rail = 112.0;
 
   final name = cvName(values);

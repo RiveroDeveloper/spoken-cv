@@ -1,10 +1,10 @@
 {
-  "name": "CV Scanner",
-  "short_name": "CV Scanner",
+  "name": "Vivavoz",
+  "short_name": "Vivavoz",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#21141F",
-  "theme_color": "#21141F",
+  "background_color": "#D9E3EA",
+  "theme_color": "#D9E3EA",
   "description": "Say it. It becomes your CV.",
   "prefer_related_applications": false,
   "icons": [

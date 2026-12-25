@@ -67,8 +67,8 @@ class CvSheet extends StatelessWidget {
             color: Tone.paper,
             borderRadius: BorderRadius.circular(3),
             boxShadow: const [
-              BoxShadow(color: Color(0x59100810), blurRadius: 44, offset: Offset(0, 24)),
-              BoxShadow(color: Color(0x40100810), blurRadius: 6, offset: Offset(0, 2)),
+              BoxShadow(color: Color(0x3D24394B), blurRadius: 44, offset: Offset(0, 24)),
+              BoxShadow(color: Color(0x2624394B), blurRadius: 6, offset: Offset(0, 2)),
             ],
           ),
           child: DefaultTextStyle(
@@ -89,7 +89,7 @@ class CvSheet extends StatelessWidget {
   Widget _block(String id, Widget child, {double space = 9}) {
     final body = AnimatedContainer(
       duration: const Duration(milliseconds: 200),
-      color: active == id ? const Color(0x0F9B3A5F) : const Color(0x009B3A5F),
+      color: active == id ? const Color(0x0F1D3F9E) : const Color(0x001D3F9E),
       padding: EdgeInsets.symmetric(horizontal: _side, vertical: space),
       child: AnimatedSwitcher(
         duration: const Duration(milliseconds: 450),
@@ -110,7 +110,7 @@ class CvSheet extends StatelessWidget {
         textStyle: _body, // or Material brings the light text of the desk
         child: InkWell(
           onTap: () => onTap!(id),
-          hoverColor: const Color(0x0A9B3A5F),
+          hoverColor: const Color(0x0A1D3F9E),
           mouseCursor: SystemMouseCursors.click,
           child: body,
         ),
@@ -129,7 +129,7 @@ class CvSheet extends StatelessWidget {
           painter: InkPainter(
             levels: mark.levels,
             count: mark.count,
-            color: Tone.voice,
+            color: Tone.pen,
             repaint: mark.repaint,
           ),
         ),
@@ -158,12 +158,12 @@ class CvSheet extends StatelessWidget {
             height: 1.05,
             letterSpacing: -.8,
             fontWeight: FontWeight.w700,
-            color: name.isEmpty ? const Color(0xFFCFC6CC) : Tone.print,
+            color: name.isEmpty ? Tone.faint : Tone.print,
           ),
         ),
         if (job.isNotEmpty) ...[
           const SizedBox(height: 5),
-          Text(job, style: const TextStyle(fontSize: 15.5, color: Tone.voice, fontWeight: FontWeight.w500)),
+          Text(job, style: const TextStyle(fontSize: 15.5, color: Tone.pen, fontWeight: FontWeight.w500)),
         ],
         if (contact.isNotEmpty) ...[
           const SizedBox(height: 11),
@@ -222,7 +222,7 @@ class CvSheet extends StatelessWidget {
                 label,
                 style: TextStyle(
                   fontWeight: FontWeight.w700,
-                  color: faint ? const Color(0xFFB9ADB5) : Tone.print,
+                  color: faint ? Tone.faint : Tone.print,
                 ),
               ),
             ),
@@ -244,7 +244,7 @@ class CvSheet extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SizedBox(width: 12, child: Text('•', style: TextStyle(color: Tone.voice))),
+                    const SizedBox(width: 12, child: Text('•', style: TextStyle(color: Tone.pen))),
                     Expanded(child: Text(b)),
                   ],
                 ),

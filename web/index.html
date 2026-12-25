@@ -4,22 +4,22 @@
   <base href="$FLUTTER_BASE_HREF">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CV Scanner: say it, and it becomes your CV</title>
+  <title>Vivavoz: say it, and it becomes your CV</title>
   <meta name="description" content="Talk about your work and get a finished CV as a PDF. Each part you say lands in its place on the page, ready to edit.">
-  <meta name="theme-color" content="#21141F">
-  <meta property="og:title" content="CV Scanner">
+  <meta name="theme-color" content="#D9E3EA">
+  <meta property="og:title" content="Vivavoz">
   <meta property="og:description" content="Say it. It becomes your CV.">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="CV Scanner">
+  <meta name="apple-mobile-web-app-title" content="Vivavoz">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.json">
   <style>
-    html, body { margin: 0; height: 100%; background: #21141F; }
+    html, body { margin: 0; height: 100%; background: #D9E3EA; }
     /* Shown until Flutter draws its first frame. */
-    #wait { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #4A2B42, #321E2E 45%, #21141F); transition: opacity .35s; }
+    #wait { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #EAF0F4, #D9E3EA 45%, #C3D0DA); transition: opacity .35s; }
     #wait div { display: flex; align-items: center; gap: 5px; height: 48px; }
-    #wait i { width: 4px; height: 100%; border-radius: 2px; background: #F0BFCD; transform: scaleY(.12); animation: talk 1.1s ease-in-out infinite; }
+    #wait i { width: 4px; height: 100%; border-radius: 2px; background: #1D3F9E; transform: scaleY(.12); animation: talk 1.1s ease-in-out infinite; }
     #wait i:nth-child(2) { animation-delay: .12s } #wait i:nth-child(3) { animation-delay: .24s }
     #wait i:nth-child(4) { animation-delay: .36s } #wait i:nth-child(5) { animation-delay: .48s }
     @keyframes talk { 50% { transform: scaleY(.85) } }
@@ -27,8 +27,8 @@
   </style>
 </head>
 <body>
-  <div id="wait" role="status" aria-label="Loading CV Scanner"><div><i></i><i></i><i></i><i></i><i></i></div></div>
-  <noscript>CV Scanner needs JavaScript to run.</noscript>
+  <div id="wait" role="status" aria-label="Loading Vivavoz"><div><i></i><i></i><i></i><i></i><i></i></div></div>
+  <noscript>Vivavoz needs JavaScript to run.</noscript>
   <script>
     addEventListener('flutter-first-frame', function () {
       var wait = document.getElementById('wait');

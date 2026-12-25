@@ -122,10 +122,10 @@ class SectionPanel extends StatelessWidget {
                           margin: const EdgeInsets.symmetric(horizontal: 3),
                           decoration: BoxDecoration(
                             color: i == index
-                                ? Tone.rose
+                                ? Tone.pen
                                 : sectionStarted(s, values)
                                     ? Tone.soft
-                                    : const Color(0x40FFFFFF),
+                                    : const Color(0x3D14202B),
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -153,7 +153,7 @@ class SectionPanel extends StatelessWidget {
       decoration: BoxDecoration(
         color: Tone.glass,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: listening ? Tone.rose : Tone.edge),
+        border: Border.all(color: listening ? Tone.pen : Tone.edge),
       ),
       child: Row(
         children: [
@@ -165,12 +165,12 @@ class SectionPanel extends StatelessWidget {
                 style: FilledButton.styleFrom(
                   padding: EdgeInsets.zero,
                   shape: const CircleBorder(),
-                  disabledBackgroundColor: const Color(0x33F0BFCD),
+                  disabledBackgroundColor: const Color(0x261D3F9E),
                 ),
                 child: busy
                     ? const SizedBox.square(
                         dimension: 24,
-                        child: CircularProgressIndicator(strokeWidth: 2.5, color: Tone.rose),
+                        child: CircularProgressIndicator(strokeWidth: 2.5, color: Tone.pen),
                       )
                     : Icon(
                         listening ? Icons.stop_rounded : Icons.mic_none_rounded,
@@ -184,7 +184,7 @@ class SectionPanel extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ExcludeSemantics(child: LiveInk(ink, color: listening ? Tone.rose : Tone.soft)),
+                ExcludeSemantics(child: LiveInk(ink, color: listening ? Tone.pen : Tone.soft)),
                 const SizedBox(height: 4),
                 Row(
                   children: [
@@ -210,7 +210,7 @@ class SectionPanel extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
                           child: Text(
                             playing ? 'Stop' : 'Play it back',
-                            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Tone.rose),
+                            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Tone.pen),
                           ),
                         ),
                       ),
