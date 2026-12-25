@@ -129,7 +129,10 @@ CvValues? readFields(String content, CvSection section) {
   final to = body.lastIndexOf('}');
   if (from < 0 || to <= from) return null;
   try {
-    final raw = jsonDecode(body.substring(from, to + 1).replaceAll(RegExp(r',\s*([}\]])'), r'$1'));
+    final tidy = body
+        .substring(from, to + 1)
+        .replaceAllMapped(RegExp(r',\s*([}\]])'), (m) => m[1]!);
+    final raw = jsonDecode(tidy);
     if (raw is! Map) return null;
     final out = <String, String>{};
     for (final field in section.all) {
