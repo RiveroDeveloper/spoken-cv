@@ -1,8 +1,0 @@
-// Copy to config.js and fill with your values from .env
-// config.js is gitignored - generated at build time from .env
-window.ENV = {
-  SUPABASE_URL: '',
-  SUPABASE_ANON_KEY: '',
-  OPENROUTER_API_KEY: '',
-  TRANSCRIBE_FUNCTION_URL: 'https://us-central1-scanner-6c414.cloudfunctions.net/transcribeAudio'
-};

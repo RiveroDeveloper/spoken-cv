@@ -1,41 +1,42 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="$FLUTTER_BASE_HREF">
-
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
-
-  <!-- iOS meta tags & icons -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV Scanner: say it, and it becomes your CV</title>
+  <meta name="description" content="Talk about your work and get a finished CV as a PDF. Each part you say lands in its place on the page, ready to edit.">
+  <meta name="theme-color" content="#21141F">
+  <meta property="og:title" content="CV Scanner">
+  <meta property="og:description" content="Say it. It becomes your CV.">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="scanner_personal">
+  <meta name="apple-mobile-web-app-title" content="CV Scanner">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>CV Scanner - Resume Generator</title>
+  <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.json">
-  
-  <!-- Environment Configuration -->
-  <script src="js/config.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; background: #21141F; }
+    /* Shown until Flutter draws its first frame. */
+    #wait { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #4A2B42, #321E2E 45%, #21141F); transition: opacity .35s; }
+    #wait div { display: flex; align-items: center; gap: 5px; height: 48px; }
+    #wait i { width: 4px; height: 100%; border-radius: 2px; background: #F0BFCD; transform: scaleY(.12); animation: talk 1.1s ease-in-out infinite; }
+    #wait i:nth-child(2) { animation-delay: .12s } #wait i:nth-child(3) { animation-delay: .24s }
+    #wait i:nth-child(4) { animation-delay: .36s } #wait i:nth-child(5) { animation-delay: .48s }
+    @keyframes talk { 50% { transform: scaleY(.85) } }
+    @media (prefers-reduced-motion: reduce) { #wait i { animation: none; transform: scaleY(.5) } }
+  </style>
 </head>
 <body>
+  <div id="wait" role="status" aria-label="Loading CV Scanner"><div><i></i><i></i><i></i><i></i><i></i></div></div>
+  <noscript>CV Scanner needs JavaScript to run.</noscript>
+  <script>
+    addEventListener('flutter-first-frame', function () {
+      var wait = document.getElementById('wait');
+      wait.style.opacity = 0;
+      wait.style.pointerEvents = 'none';
+      setTimeout(function () { wait.remove(); }, 400);
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
