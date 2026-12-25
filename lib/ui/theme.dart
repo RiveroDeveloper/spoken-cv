@@ -122,7 +122,7 @@ class Desk extends StatelessWidget {
       );
 }
 
-/// The name, "Vivavoz": said out loud. Its V is five beats of sound.
+/// The name, "Vivavoz": said out loud, with the voice still leaving its last letter.
 class Wordmark extends StatelessWidget {
   const Wordmark({super.key, this.height = 32});
   final double height;
@@ -131,30 +131,22 @@ class Wordmark extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
         label: 'Vivavoz',
         header: true,
-        child: CustomPaint(size: Size(height * 4.62, height), painter: const _WordmarkPainter()),
+        child: CustomPaint(size: Size(height * 5.6, height), painter: const _WordmarkPainter()),
       );
 }
 
 class _WordmarkPainter extends CustomPainter {
   const _WordmarkPainter();
 
-  // Top and foot of each beat, in the 32 units of the capital's height.
-  static const _beats = [(0.0, 13.0), (9.0, 24.0), (19.0, 32.0), (9.0, 24.0), (0.0, 13.0)];
+  // Heights of the echo, in the 32 units of the capital's height.
+  static const _echo = [10.0, 22.0, 15.0, 19.0, 9.0, 5.0];
 
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.height / 32);
-    final pen = Paint()
-      ..color = Tone.pen
-      ..strokeWidth = 4.4
-      ..strokeCap = StrokeCap.round;
-    for (final (i, (top, foot)) in _beats.indexed) {
-      final x = 2.2 + i * 6.2;
-      canvas.drawLine(Offset(x, top + 2.2), Offset(x, foot - 2.2), pen);
-    }
-    final rest = TextPainter(
+    final name = TextPainter(
       text: const TextSpan(
-        text: 'ivavoz',
+        text: 'Vivavoz',
         style: TextStyle(
           fontFamily: 'Familjen',
           fontWeight: FontWeight.w700,
@@ -166,7 +158,15 @@ class _WordmarkPainter extends CustomPainter {
       ),
       textDirection: TextDirection.ltr,
     )..layout();
-    rest.paint(canvas, Offset(30.5, 32 - rest.computeDistanceToActualBaseline(TextBaseline.alphabetic)));
+    name.paint(canvas, Offset(0, 32 - name.computeDistanceToActualBaseline(TextBaseline.alphabetic)));
+    final pen = Paint()
+      ..color = Tone.pen
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round;
+    for (final (i, tall) in _echo.indexed) {
+      final x = name.width + 5 + i * 4.8;
+      canvas.drawLine(Offset(x, 20.5 - tall / 2 + 1.5), Offset(x, 20.5 + tall / 2 - 1.5), pen);
+    }
   }
 
   @override
