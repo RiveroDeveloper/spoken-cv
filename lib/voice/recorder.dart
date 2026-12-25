@@ -1,11 +1,9 @@
-// ignore_for_file: deprecated_member_use, avoid_web_libraries_in_flutter
 import 'dart:async';
-import 'dart:html' as html;
+import 'dart:js_interop';
 import 'dart:math' as math;
-import 'dart:typed_data';
-import 'dart:web_audio' as web_audio;
 
 import 'package:flutter/foundation.dart';
+import 'package:web/web.dart' as web;
 
 import 'ink.dart';
 
@@ -25,47 +23,54 @@ class VoiceRecorder {
   final ink = VoiceInk();
   final elapsed = ValueNotifier(Duration.zero);
 
-  html.MediaStream? _stream;
-  html.MediaRecorder? _media;
-  web_audio.AudioContext? _context;
+  web.MediaStream? _stream;
+  web.MediaRecorder? _media;
+  Completer<void>? _stopped;
+  web.AudioContext? _context;
   Timer? _timer;
-  html.AudioElement? _player;
-  final _chunks = <html.Blob>[];
+  web.HTMLAudioElement? _player;
+  final _chunks = <web.Blob>[];
 
   /// Returns what went wrong, or null once the microphone is live.
   Future<String?> start({required VoidCallback onLimit}) async {
     stopPlaying();
-    final devices = html.window.navigator.mediaDevices;
-    if (devices == null) return 'This browser cannot record. You can type instead.';
     try {
-      _stream = await devices.getUserMedia({'audio': true});
+      _stream = await web.window.navigator.mediaDevices
+          .getUserMedia(web.MediaStreamConstraints(audio: true.toJS))
+          .toDart;
     } catch (e) {
-      final text = '$e';
-      if (text.contains('NotFound')) return 'No microphone was found. You can type instead.';
+      debugPrint('Microphone: $e');
+      if ('$e'.contains('NotFound')) return 'No microphone was found. You can type instead.';
       return 'The microphone is blocked. Allow it from the address bar, or type instead.';
     }
     try {
       _chunks.clear();
       final type = const ['audio/webm', 'audio/mp4', 'audio/ogg']
-          .where(html.MediaRecorder.isTypeSupported)
+          .where(web.MediaRecorder.isTypeSupported)
           .firstOrNull;
-      final media = html.MediaRecorder(_stream!, {if (type != null) 'mimeType': type});
-      media.addEventListener('dataavailable', (event) {
-        final data = (event as html.BlobEvent).data;
-        if (data != null && data.size > 0) _chunks.add(data);
-      });
+      final media = type == null
+          ? web.MediaRecorder(_stream!)
+          : web.MediaRecorder(_stream!, web.MediaRecorderOptions(mimeType: type));
+      final stopped = _stopped = Completer<void>();
+      media.ondataavailable = ((web.BlobEvent event) {
+        if (event.data.size > 0) _chunks.add(event.data);
+      }).toJS;
+      media.onstop = ((web.Event _) {
+        if (!stopped.isCompleted) stopped.complete();
+      }).toJS;
       _media = media;
 
-      final context = _context = web_audio.AudioContext();
+      final context = _context = web.AudioContext();
       final meter = context.createAnalyser()..fftSize = 1024;
-      context.createMediaStreamSource(_stream!).connectNode(meter);
-      final samples = Uint8List(1024);
+      context.createMediaStreamSource(_stream!).connect(meter);
+      final buffer = JSUint8Array.withLength(1024);
       final watch = Stopwatch()..start();
       media.start();
       ink.clear();
       elapsed.value = Duration.zero;
       _timer = Timer.periodic(_beat, (_) {
-        meter.getByteTimeDomainData(samples);
+        meter.getByteTimeDomainData(buffer);
+        final samples = buffer.toDart;
         var sum = 0.0;
         for (final s in samples) {
           sum += (s - 128) * (s - 128);
@@ -86,29 +91,23 @@ class VoiceRecorder {
     final media = _media;
     if (media == null) return null;
     _timer?.cancel();
-    final stopped = media.on['stop'].first;
     if (media.state != 'inactive') {
       media.stop();
-      await stopped.timeout(const Duration(seconds: 5), onTimeout: () => html.Event('stop'));
+      await _stopped!.future.timeout(const Duration(seconds: 5), onTimeout: () {});
     }
-    final type = (media.mimeType ?? 'audio/webm').split(';').first;
+    final type = (media.mimeType.isEmpty ? 'audio/webm' : media.mimeType).split(';').first;
     _release();
-    final blob = html.Blob(_chunks, type);
-    final reader = html.FileReader()..readAsArrayBuffer(blob);
-    await reader.onLoadEnd.first;
-    final result = reader.result;
-    final bytes = result is ByteBuffer
-        ? Uint8List.view(result)
-        : Uint8List.fromList((result as List?)?.cast<int>() ?? const []);
-    return Take(bytes, type, html.Url.createObjectUrlFromBlob(blob), elapsed.value);
+    final blob = web.Blob(_chunks.toJS, web.BlobPropertyBag(type: type));
+    final bytes = (await blob.arrayBuffer().toDart).toDart.asUint8List();
+    return Take(bytes, type, web.URL.createObjectURL(blob), elapsed.value);
   }
 
-  /// Plays a take back. [onEnd] also fires when it is stopped.
+  /// Plays a take back. [onEnd] fires when it reaches the end or cannot play.
   void play(Take take, VoidCallback onEnd) {
     stopPlaying();
-    final player = _player = html.AudioElement(take.url);
-    player.onEnded.first.then((_) => onEnd());
-    player.play().catchError((Object _) => onEnd());
+    final player = _player = web.HTMLAudioElement()..src = take.url;
+    player.onended = ((web.Event _) => onEnd()).toJS;
+    player.play().toDart.then<void>((_) {}, onError: (Object _) => onEnd());
   }
 
   void stopPlaying() {
@@ -117,12 +116,12 @@ class VoiceRecorder {
   }
 
   void forget(Take? take) {
-    if (take != null) html.Url.revokeObjectUrl(take.url);
+    if (take != null) web.URL.revokeObjectURL(take.url);
   }
 
   void _release() {
     _timer?.cancel();
-    _stream?.getTracks().forEach((t) => t.stop());
+    _stream?.getTracks().toDart.forEach((t) => t.stop());
     _context?.close();
     _stream = null;
     _media = null;

@@ -1,13 +1,17 @@
-// ignore_for_file: deprecated_member_use, avoid_web_libraries_in_flutter
 import 'dart:async';
-import 'dart:html' as html;
+import 'dart:js_interop';
 import 'dart:typed_data';
 
+import 'package:web/web.dart' as web;
+
 void downloadPdf(Uint8List bytes, String name) {
-  final url = html.Url.createObjectUrlFromBlob(html.Blob([bytes], 'application/pdf'));
-  final link = html.AnchorElement(href: url)..download = name;
-  html.document.body!.append(link);
+  final blob = web.Blob([bytes.toJS].toJS, web.BlobPropertyBag(type: 'application/pdf'));
+  final url = web.URL.createObjectURL(blob);
+  final link = web.HTMLAnchorElement()
+    ..href = url
+    ..download = name;
+  web.document.body!.appendChild(link);
   link.click();
   link.remove();
-  Timer(const Duration(minutes: 1), () => html.Url.revokeObjectUrl(url));
+  Timer(const Duration(minutes: 1), () => web.URL.revokeObjectURL(url));
 }
